@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#304238" />
+    <title>Наши гости — Вера & Роман</title>
+    <link rel="stylesheet" href="./admin.css" />
+    <script src="./admin.js" type="module"></script>
+  </head>
+  <body>
+    <header class="admin-header">
+      <a class="admin-brand" href="/" aria-label="Вернуться к приглашению">V <i>&</i> R</a>
+      <div class="admin-header-actions">
+        <a class="header-link" href="/">Открыть приглашение <span>↗</span></a>
+        <button class="header-logout" id="logout-button" type="button" hidden>Выйти</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="login-view" id="login-view">
+        <div class="login-decoration login-decoration-left" aria-hidden="true">V</div>
+        <div class="login-decoration login-decoration-right" aria-hidden="true">R</div>
+        <div class="login-card">
+          <div class="login-monogram">V<span>&</span>R</div>
+          <p class="admin-eyebrow">Личный раздел</p>
+          <h1>Для Веры<br /><em>и Романа</em></h1>
+          <p class="login-description">Здесь вы увидите, кто разделит с вами этот особенный день.</p>
+          <form id="login-form">
+            <label for="admin-key">Код доступа</label>
+            <input id="admin-key" name="key" type="password" placeholder="Введите ваш код" autocomplete="current-password" required />
+            <button class="admin-button admin-button-primary" type="submit">Открыть список гостей <span>→</span></button>
+            <p class="login-error" id="login-error" role="alert" hidden></p>
+          </form>
+          <p class="login-note">Ответы гостей доступны только вам</p>
+        </div>
+      </section>
+
+      <section class="dashboard" id="dashboard-view" hidden>
+        <div class="dashboard-heading">
+          <div>
+            <p class="admin-eyebrow">Свадебный кабинет</p>
+            <h1>Наши <em>гости</em></h1>
+            <p class="dashboard-date">13 марта 2027 · GREEN HALL, Саранск</p>
+          </div>
+          <div class="dashboard-heading-seal"><strong>13</strong><span>марта<br />2027</span></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card stat-card-main">
+            <p>Всего придёт</p>
+            <strong data-stat="attendingGuests">0</strong>
+            <span data-guest-word>гостей</span>
+          </article>
+          <article class="stat-card">
+            <p>Подтвердили</p>
+            <strong data-stat="attendingResponses">0</strong>
+            <span data-response-word="attendingResponses">ответов</span>
+          </article>
+          <article class="stat-card">
+            <p>Не смогут</p>
+            <strong data-stat="declinedResponses">0</strong>
+            <span data-response-word="declinedResponses">ответов</span>
+          </article>
+          <article class="stat-card">
+            <p>Всего ответов</p>
+            <strong data-stat="totalResponses">0</strong>
+            <span>от гостей</span>
+          </article>
+        </div>
+
+        <div class="admin-error" id="admin-error" role="alert" hidden></div>
+
+        <section class="responses-panel">
+          <div class="responses-toolbar">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+              <label class="sr-only" for="guest-search">Найти гостя</label>
+              <input id="guest-search" type="search" placeholder="Найти гостя по имени" autocomplete="off" />
+            </div>
+            <div class="filter-group" aria-label="Фильтр ответов">
+              <button class="filter-button active" type="button" data-filter="all">Все</button>
+              <button class="filter-button" type="button" data-filter="yes">Придут</button>
+              <button class="filter-button" type="button" data-filter="no">Не смогут</button>
+            </div>
+            <div class="toolbar-actions">
+              <button class="admin-button admin-button-light" id="refresh-button" type="button">Обновить</button>
+              <button class="admin-button admin-button-outline" id="export-button" type="button">Скачать CSV</button>
+            </div>
+          </div>
+
+          <div class="list-meta">
+            <p id="list-count">Показано 0 ответов</p>
+            <p id="last-update">Список обновлён</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="guest-table">
+              <thead>
+                <tr>
+                  <th>Гость</th>
+                  <th>Ответ</th>
+                  <th>Гостей</th>
+                  <th>Меню</th>
+                  <th>Пожелания и сообщение</th>
+                  <th>Обновлено</th>
+                  <th><span class="sr-only">Действия</span></th>
+                </tr>
+              </thead>
+              <tbody id="guest-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="empty-state">
+            <div class="empty-monogram">V&R</div>
+            <h2>Здесь появятся ваши гости</h2>
+            <p>Как только кто-то ответит на приглашение,<br />вы увидите ответ в этом списке.</p>
+          </div>
+
+          <div class="menu-summary" id="menu-summary" hidden>
+            <h2>Предпочтения по меню</h2>
+            <div id="menu-summary-list"></div>
+          </div>
+        </section>
+        <p class="dashboard-note">Список обновляется автоматически каждые 30 секунд. Ответы сохраняются на сервере приглашения.</p>
+      </section>
+    </main>
+
+    <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
