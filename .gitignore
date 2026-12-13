@@ -1,6 +1,7 @@
 node_modules/
 dist/
 uploads/
+supabase/.temp/
 data/rsvps.json
 data/rsvps.json.tmp
 .env

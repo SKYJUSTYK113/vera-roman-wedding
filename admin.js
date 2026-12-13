@@ -1,3 +1,5 @@
+import { supabase } from "./supabase.js";
+
 const loginView = document.getElementById("login-view");
 const dashboardView = document.getElementById("dashboard-view");
 const loginForm = document.getElementById("login-form");
@@ -35,21 +37,17 @@ function showToast(message) {
   toastTimer = window.setTimeout(() => toast.classList.remove("show"), 3000);
 }
 
-async function api(url, options = {}) {
-  const response = await fetch(url, {
-    ...options,
-    headers: {
-      Authorization: `Bearer ${adminKey}`,
-      ...(options.headers || {}),
-    },
-  });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    const error = new Error(data.error || "Не удалось загрузить данные.");
-    error.status = response.status;
-    throw error;
+async function api(action, options = {}) {
+  const { data, error } = action === "delete"
+    ? await supabase.rpc("delete_rsvp", { admin_code: adminKey, response_id: options.id })
+    : await supabase.rpc("get_rsvps", { admin_code: adminKey });
+
+  if (error) {
+    const normalized = new Error(error.message || "Не удалось загрузить данные.");
+    normalized.status = error.message.includes("Неверный код доступа") ? 401 : 400;
+    throw normalized;
   }
-  return data;
+  return action === "delete" ? { success: data } : data;
 }
 
 function showLogin(message = "") {
@@ -155,7 +153,7 @@ function createGuestRow(record) {
   if (!record.allergies && !record.message) notesCell.textContent = "—";
   row.append(notesCell);
 
-  const dateCell = makeCell("Обновлено", formatDate(record.updatedAt || record.createdAt));
+  const dateCell = makeCell("Обновлено", formatDate(record.updated_at || record.created_at));
   dateCell.className = "date-cell";
   row.append(dateCell);
 
@@ -169,7 +167,7 @@ function createGuestRow(record) {
     if (!window.confirm(`Удалить ответ «${record.name}»? Это действие нельзя отменить.`)) return;
     deleteButton.disabled = true;
     try {
-      await api(`/api/admin/responses/${encodeURIComponent(record.id)}`, { method: "DELETE" });
+      await api("delete", { id: record.id });
       showToast("Ответ удалён");
       await loadResponses({ silent: true });
     } catch (error) {
@@ -216,7 +214,7 @@ async function loadResponses({ silent = false, notify = false } = {}) {
   adminError.hidden = true;
 
   try {
-    const data = await api("/api/admin/responses");
+    const data = await api("list");
     allResponses = data.responses;
     sessionStorage.setItem(sessionKey, adminKey);
     renderStats(data.stats);
@@ -272,9 +270,23 @@ document.querySelectorAll("[data-filter]").forEach((button) => {
 exportButton.addEventListener("click", async () => {
   exportButton.disabled = true;
   try {
-    const response = await fetch("/api/admin/export", { headers: { Authorization: `Bearer ${adminKey}` } });
-    if (!response.ok) throw new Error("Не удалось скачать список.");
-    const blob = await response.blob();
+    const header = ["Имя и фамилия", "Ответ", "Количество гостей", "Меню", "Аллергии и пожелания", "Сообщение", "Дата ответа"];
+    const rows = allResponses.map((record) => [
+      record.name,
+      record.attendance === "yes" ? "Придёт" : "Не сможет",
+      record.guests,
+      record.menu,
+      record.allergies,
+      record.message,
+      record.updated_at || record.created_at,
+    ]);
+    const csvCell = (value) => {
+      let text = String(value ?? "");
+      if (/^[=+\-@]/.test(text)) text = `'${text}`;
+      return `"${text.replace(/"/g, '""')}"`;
+    };
+    const csv = `\uFEFF${[header, ...rows].map((row) => row.map(csvCell).join(";")).join("\r\n")}`;
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;

@@ -1,3 +1,5 @@
+import { supabase } from "./supabase.js";
+
 const weddingDate = new Date("2027-03-13T15:30:00+03:00");
 const weddingEndDate = new Date("2027-03-13T23:00:00+03:00");
 const storageKey = "vera-roman-wedding-rsvp";
@@ -179,20 +181,15 @@ form.addEventListener("submit", async (event) => {
   submitButton.textContent = "Отправляем ответ…";
 
   try {
-    const response = await fetch("/api/rsvp", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const result = await response.json().catch(() => ({}));
+    const { data: result, error } = await supabase.rpc("submit_rsvp", { payload });
 
-    if (!response.ok) {
-      if (response.status === 404 && payload.id) {
+    if (error) {
+      if (payload.id && error.message.includes("Прежний ответ не найден")) {
         currentResponse = null;
         try { localStorage.removeItem(storageKey); } catch { /* Storage is optional. */ }
         throw new Error("Прежний ответ был удалён. Нажмите кнопку ещё раз, чтобы отправить новый.");
       }
-      throw new Error(result.error || "Не удалось отправить ответ. Попробуйте ещё раз.");
+      throw new Error(error.message || "Не удалось отправить ответ. Попробуйте ещё раз.");
     }
 
     const savedResponse = { ...result.response, editToken: result.editToken };
