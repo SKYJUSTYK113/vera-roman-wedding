@@ -45,4 +45,4 @@ npm run preview
 
 ## GitHub Pages
 
-Публикация выполняется автоматически через `.github/workflows/deploy.yml` при отправке изменений в ветку `main`. Подробности — в `DEPLOY.md`.
+Публикация выполняется в отдельную ветку `gh-pages` командой `npm run deploy`. Подробности — в `DEPLOY.md`.

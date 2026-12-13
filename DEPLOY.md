@@ -5,20 +5,23 @@
 - **GitHub Pages** — статический сайт и постоянная ссылка;
 - **Supabase** — база RSVP-ответов и кабинет пары.
 
-Render, Node.js-сервер и постоянный диск больше не требуются.
+Render, Node.js-сервер и постоянный диск не требуются.
 
 ## GitHub Pages
 
-В репозитории настроен GitHub Actions workflow `.github/workflows/deploy.yml`.
-
-При каждом push в `main` он выполняет:
+Статическая сборка публикуется в отдельную ветку `gh-pages`:
 
 ```bash
-npm ci
-npm run build
+npm run deploy
 ```
 
-Затем содержимое `dist` публикуется на GitHub Pages. В настройках репозитория **Settings → Pages → Build and deployment** должен быть выбран источник **GitHub Actions**.
+Команда выполняет `npm run build` и отправляет содержимое `dist` в `gh-pages`.
+
+В настройках репозитория **Settings → Pages → Build and deployment** выбраны:
+
+- **Source:** Deploy from a branch;
+- **Branch:** `gh-pages`;
+- **Folder:** `/ (root)`.
 
 ## Supabase
 
