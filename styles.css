@@ -1592,6 +1592,12 @@ textarea:focus-visible {
 }
 
 /* Responsive */
+@media (min-width: 961px) {
+  .hero-image-wrap > img {
+    padding-top: 24px;
+  }
+}
+
 @media (max-width: 1180px) {
   .hero-copy {
     padding-right: 38px;
