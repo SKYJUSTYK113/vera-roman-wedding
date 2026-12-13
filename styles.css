@@ -23,6 +23,14 @@
 }
 
 @font-face {
+  font-family: "Marck Script";
+  src: url("./assets/fonts/marck-script-regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Manrope";
   src: url("./assets/fonts/manrope-normal-400.ttf") format("truetype");
   font-style: normal;
@@ -50,6 +58,7 @@
   --muted: #72776f;
   --line: rgba(44, 56, 47, 0.17);
   --serif: "Cormorant Garamond", Georgia, serif;
+  --script: "Marck Script", "Cormorant Garamond", cursive;
   --sans: "Manrope", Arial, sans-serif;
 }
 
@@ -70,7 +79,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
@@ -136,9 +145,9 @@ p {
 .eyebrow {
   margin-bottom: 22px;
   color: var(--gold);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.25em;
   line-height: 1.5;
   text-transform: uppercase;
 }
@@ -146,15 +155,19 @@ p {
 h2 {
   margin-bottom: 26px;
   font-family: var(--serif);
-  font-size: clamp(48px, 5.2vw, 76px);
+  font-size: clamp(52px, 5.5vw, 84px);
   font-weight: 400;
   letter-spacing: -0.035em;
   line-height: 0.98;
 }
 
 h2 em {
+  display: inline-block;
   color: var(--gold);
+  font-family: var(--script);
+  font-size: 1.08em;
   font-weight: 400;
+  letter-spacing: 0;
 }
 
 .section {
@@ -172,21 +185,21 @@ h2 em {
   max-width: 480px;
   margin: 0 auto;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .button {
   display: inline-flex;
-  min-height: 52px;
+  min-height: 56px;
   align-items: center;
   justify-content: center;
   gap: 24px;
   padding: 15px 24px;
   border: 1px solid transparent;
   background: transparent;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   line-height: 1.4;
   text-align: center;
   text-transform: uppercase;
@@ -236,7 +249,7 @@ h2 em {
   padding: 10px 0;
   background: none;
   color: var(--ink);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.04em;
 }
 
@@ -320,9 +333,9 @@ textarea:focus-visible {
 
 .main-nav a {
   position: relative;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -415,11 +428,11 @@ textarea:focus-visible {
 .couple-names {
   position: relative;
   margin: 0 0 30px;
-  font-family: var(--serif);
-  font-size: clamp(70px, 7.25vw, 116px);
+  font-family: var(--script);
+  font-size: clamp(86px, 7.6vw, 142px);
   font-weight: 400;
-  letter-spacing: -0.055em;
-  line-height: 0.76;
+  letter-spacing: 0;
+  line-height: 0.9;
 }
 
 .couple-names span {
@@ -434,25 +447,25 @@ textarea:focus-visible {
 
 .couple-names em {
   display: block;
-  margin: 0.12em 0 0.12em 1.55em;
+  margin: 0.02em 0 0.02em 1.35em;
   color: var(--gold);
-  font-size: 0.56em;
+  font-size: 0.52em;
   font-weight: 400;
-  line-height: 0.7;
+  line-height: 0.8;
 }
 
 .hero-intro {
-  max-width: 410px;
+  max-width: 470px;
   margin-bottom: 28px;
   color: #646b63;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.85;
 }
 
 .hero-date {
   display: flex;
   width: 100%;
-  max-width: 410px;
+  max-width: 470px;
   align-items: center;
   gap: 16px;
   margin-bottom: 32px;
@@ -461,7 +474,7 @@ textarea:focus-visible {
 .hero-date strong {
   flex: 0 0 auto;
   font-family: var(--serif);
-  font-size: 25px;
+  font-size: 30px;
   font-weight: 500;
   letter-spacing: 0.04em;
 }
@@ -483,28 +496,42 @@ textarea:focus-visible {
   position: relative;
   min-width: 0;
   min-height: 0;
-  padding: 104px 34px 34px 0;
+  padding: 104px 34px 34px;
 }
 
 .hero-image-wrap {
   position: relative;
+  width: 100%;
+  max-width: 720px;
   height: 100%;
   min-height: 610px;
+  margin: 0 auto;
   border-radius: 48% 48% 3px 3px / 21% 21% 3px 3px;
   background: #d9ded2;
   overflow: hidden;
 }
 
+.hero-image-wrap::before {
+  position: absolute;
+  inset: -20px;
+  background: url("./assets/vera-roman-wedding.webp") 50% 45% / cover;
+  content: "";
+  filter: blur(16px);
+  transform: scale(1.08);
+}
+
 .hero-image-wrap > img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 75%;
-  transform: scale(1.005);
+  object-fit: contain;
+  object-position: 50% 50%;
 }
 
 .hero-image-shade {
   position: absolute;
+  z-index: 2;
   inset: 0;
   background: linear-gradient(to bottom, transparent 60%, rgba(20, 30, 23, 0.4));
   pointer-events: none;
@@ -512,6 +539,7 @@ textarea:focus-visible {
 
 .hero-location {
   position: absolute;
+  z-index: 3;
   right: 20px;
   bottom: 25px;
   left: 20px;
@@ -618,7 +646,7 @@ textarea:focus-visible {
 .countdown-label {
   margin: 0;
   font-family: var(--serif);
-  font-size: 24px;
+  font-size: 28px;
   line-height: 1.05;
 }
 
@@ -642,7 +670,7 @@ textarea:focus-visible {
 
 .count-item strong {
   font-family: var(--serif);
-  font-size: 48px;
+  font-size: 56px;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
@@ -652,8 +680,8 @@ textarea:focus-visible {
 .count-item span {
   margin-top: 7px;
   color: rgba(255, 255, 255, 0.58);
-  font-size: 8px;
-  letter-spacing: 0.2em;
+  font-size: 9px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
@@ -710,19 +738,19 @@ textarea:focus-visible {
 }
 
 .story-text {
-  max-width: 650px;
-  margin: 0 auto 16px;
+  max-width: 700px;
+  margin: 0 auto 18px;
   color: #656b64;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.95;
 }
 
 .signature {
   margin: 34px 0 0;
   color: var(--forest);
-  font-family: var(--serif);
-  font-size: 28px;
-  font-style: italic;
+  font-family: var(--script);
+  font-size: 36px;
+  font-style: normal;
 }
 
 .story-leaf {
@@ -796,22 +824,22 @@ textarea:focus-visible {
 .detail-time {
   margin-bottom: 2px;
   font-family: var(--serif);
-  font-size: 52px;
+  font-size: 58px;
   line-height: 1;
 }
 
 .detail-card h3 {
   margin: 10px 0 14px;
   font-family: var(--serif);
-  font-size: 31px;
+  font-size: 34px;
   font-weight: 400;
 }
 
 .detail-card > p:not(.detail-time) {
-  max-width: 330px;
+  max-width: 360px;
   margin: 0 auto 24px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.85;
 }
 
@@ -820,8 +848,8 @@ textarea:focus-visible {
   padding-top: 18px;
   border-top: 1px solid var(--line);
   color: var(--gold);
-  font-size: 9px;
-  letter-spacing: 0.16em;
+  font-size: 10px;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
 }
 
@@ -869,7 +897,7 @@ textarea:focus-visible {
 .location-copy > p:last-child {
   margin: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 /* Timeline */
@@ -905,7 +933,7 @@ textarea:focus-visible {
   display: block;
   color: var(--gold);
   font-family: var(--serif);
-  font-size: 31px;
+  font-size: 34px;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
@@ -926,7 +954,7 @@ textarea:focus-visible {
 .timeline-item h3 {
   margin: 0 0 8px;
   font-family: var(--serif);
-  font-size: 24px;
+  font-size: 27px;
   font-weight: 400;
   line-height: 1.1;
 }
@@ -934,7 +962,7 @@ textarea:focus-visible {
 .timeline-item p {
   margin: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.6;
 }
 
@@ -958,10 +986,10 @@ textarea:focus-visible {
 }
 
 .dresscode-copy > p:not(.eyebrow):not(.dresscode-note) {
-  max-width: 510px;
+  max-width: 540px;
   margin-bottom: 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.9;
 }
 
@@ -1011,7 +1039,7 @@ textarea:focus-visible {
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-family: var(--serif);
-  font-size: 18px;
+  font-size: 20px;
   font-style: italic;
 }
 
@@ -1136,8 +1164,8 @@ textarea:focus-visible {
 }
 
 .rsvp-heading > p:not(.eyebrow) {
-  color: rgba(255, 255, 255, 0.62);
-  font-size: 13px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 15px;
   line-height: 1.9;
 }
 
@@ -1200,7 +1228,7 @@ textarea:focus-visible {
   display: block;
   margin-bottom: 8px;
   color: #555f56;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -1223,7 +1251,7 @@ textarea:focus-visible {
   border-radius: 0;
   outline: none;
   background: transparent;
-  font-size: 12px;
+  font-size: 14px;
   transition: border-color 200ms ease;
 }
 
@@ -1276,7 +1304,7 @@ textarea:focus-visible {
   border: 1px solid var(--line);
   color: var(--ink) !important;
   cursor: pointer;
-  font-size: 10px !important;
+  font-size: 12px !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
@@ -1337,7 +1365,7 @@ textarea:focus-visible {
 .form-note {
   margin: -10px 0 0;
   color: #8b9089;
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.6;
   text-align: center;
 }
@@ -1571,7 +1599,7 @@ textarea:focus-visible {
   }
 
   .couple-names {
-    font-size: clamp(68px, 7.5vw, 90px);
+    font-size: clamp(76px, 8vw, 108px);
   }
 
   .hero-actions {
@@ -1874,12 +1902,12 @@ textarea:focus-visible {
 
   .couple-names {
     margin-bottom: 28px;
-    font-size: clamp(65px, 20vw, 88px);
+    font-size: clamp(72px, 20vw, 96px);
   }
 
   .hero-intro {
-    max-width: 340px;
-    font-size: 12px;
+    max-width: 360px;
+    font-size: 14px;
   }
 
   .hero-date {
@@ -1888,7 +1916,7 @@ textarea:focus-visible {
   }
 
   .hero-date strong {
-    font-size: 22px;
+    font-size: 25px;
   }
 
   .hero-actions {
@@ -1940,11 +1968,11 @@ textarea:focus-visible {
   }
 
   .story-text {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .signature {
-    font-size: 25px;
+    font-size: 31px;
   }
 
   .detail-card {
